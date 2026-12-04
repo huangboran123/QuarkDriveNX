@@ -1,0 +1,9 @@
+/build/
+/build-host/
+/dist/
+/local/
+/preview/
+**/__pycache__/
+*.elf
+*.nacp
+*.nro

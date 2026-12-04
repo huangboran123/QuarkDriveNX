@@ -1,0 +1,126 @@
+{
+  "A": {
+    "queued": 1000,
+    "new_swaps": 925,
+    "elapsed_s": 49.811644,
+    "actual_fps": 18.57,
+    "vo_drops": 75,
+    "swap_span_fps": 18.567,
+    "new_picture_gap_ms": {
+      "n": 924,
+      "p50": 33.39,
+      "p95": 50.04,
+      "max": 7616.73
+    },
+    "before_libmpv": 75,
+    "libmpv_render_timeouts": 0,
+    "never_rendered": 75,
+    "rendered_not_swapped": 0,
+    "already_expired_at_queue": 84,
+    "expired_unrendered": 75,
+    "never_rendered_queue_ms": {
+      "n": 75,
+      "p50": 458.27,
+      "p95": 1000.1,
+      "max": 1000.21
+    },
+    "render_to_swap_ms": {
+      "n": 925,
+      "p50": 16.66,
+      "p95": 16.73,
+      "max": 16.96
+    },
+    "queue_ms": {
+      "n": 1000,
+      "p50": 3.1,
+      "p95": 278.07,
+      "max": 1000.21
+    },
+    "render_start_ms": {
+      "n": 925,
+      "p50": 11.71,
+      "p95": 19.14,
+      "max": 1010.04
+    },
+    "actual_swap_ms": {
+      "n": 925,
+      "p50": 28.35,
+      "p95": 35.78,
+      "max": 1026.69
+    },
+    "reported_vs_actual_ms": {
+      "n": 925,
+      "p50": -12.48,
+      "p95": -11.04,
+      "max": -8.89
+    },
+    "audio_minus_video_at_target_ms": {
+      "n": 1000,
+      "p50": -0.05,
+      "p95": -0.05,
+      "max": 167.94
+    }
+  },
+  "B": {
+    "queued": 1000,
+    "new_swaps": 997,
+    "elapsed_s": 40.000955,
+    "actual_fps": 24.924,
+    "vo_drops": 3,
+    "swap_span_fps": 24.92,
+    "new_picture_gap_ms": {
+      "n": 996,
+      "p50": 34.16,
+      "p95": 50.98,
+      "max": 133.34
+    },
+    "before_libmpv": 3,
+    "libmpv_render_timeouts": 0,
+    "never_rendered": 3,
+    "rendered_not_swapped": 0,
+    "already_expired_at_queue": 4,
+    "expired_unrendered": 3,
+    "never_rendered_queue_ms": {
+      "n": 3,
+      "p50": 40.12,
+      "p95": 45.09,
+      "max": 45.09
+    },
+    "render_to_swap_ms": {
+      "n": 997,
+      "p50": 5.45,
+      "p95": 6.8,
+      "max": 8.05
+    },
+    "queue_ms": {
+      "n": 1000,
+      "p50": -14.92,
+      "p95": -14.79,
+      "max": 70.16
+    },
+    "render_start_ms": {
+      "n": 997,
+      "p50": -6.44,
+      "p95": 0.58,
+      "max": 85.65
+    },
+    "actual_swap_ms": {
+      "n": 997,
+      "p50": -1.01,
+      "p95": 6.06,
+      "max": 91.31
+    },
+    "reported_vs_actual_ms": {
+      "n": 997,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "audio_minus_video_at_target_ms": {
+      "n": 1000,
+      "p50": -0.06,
+      "p95": -0.06,
+      "max": -0.05
+    }
+  }
+}

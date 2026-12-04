@@ -1,0 +1,87 @@
+{
+  "switch-bzip2-1.0.8-1-any.pkg.tar.xz": {
+    "sha256": "f12b167f55ef49e2ddd9b2287cdfb702a2521f88e24ef23966b31d7c56e8acba",
+    "size": 34060,
+    "url": "https://pkg.devkitpro.org/packages/switch-bzip2-1.0.8-1-any.pkg.tar.xz"
+  },
+  "switch-curl-7.69.1-5-any.pkg.tar.zst": {
+    "sha256": "062f683cc9925e6c27e38a9dc9c97fabe17a9eae6002c355000f5cff5886c81e",
+    "size": 330124,
+    "url": "https://pkg.devkitpro.org/packages/switch-curl-7.69.1-5-any.pkg.tar.zst"
+  },
+  "switch-dav1d-1.2.1-2-any.pkg.tar.zst": {
+    "sha256": "d369a282ede0bb324c0f4cd3e51e48d131276cd210130612d779b339808f8594",
+    "size": 383472,
+    "url": "https://pkg.devkitpro.org/packages/switch-dav1d-1.2.1-2-any.pkg.tar.zst"
+  },
+  "switch-ffmpeg-7.1-1-any.pkg.tar.zst": {
+    "sha256": "993e8ce950cf43040f1c213daf66c6dd4cd7e89d731ea6239856a76b40d65fa6",
+    "size": 11511338,
+    "url": "https://github.com/xfangfang/wiliwili/releases/download/v0.1.0/switch-ffmpeg-7.1-1-any.pkg.tar.zst"
+  },
+  "switch-freetype-2.13.2-2-any.pkg.tar.zst": {
+    "sha256": "2dc6a53f735fe934e6e59229c7f706bf6b83449a16c7c36319eefe7b274b2e58",
+    "size": 611079,
+    "url": "https://pkg.devkitpro.org/packages/switch-freetype-2.13.2-2-any.pkg.tar.zst"
+  },
+  "switch-harfbuzz-7.1.0-1-any.pkg.tar.zst": {
+    "sha256": "64f6ac263b5be03b37409d3bd616c067d6765ae4c56795054546de0951e7ea6a",
+    "size": 1104801,
+    "url": "https://pkg.devkitpro.org/packages/switch-harfbuzz-7.1.0-1-any.pkg.tar.zst"
+  },
+  "switch-libass-0.17.2-1-any.pkg.tar.zst": {
+    "sha256": "2639a65b7a408aa68d527e66586ff02cff5d88d1fd4856e8ab531eef8c138152",
+    "size": 145462,
+    "url": "https://wii.leseratte10.de/devkitPro/switch/switch-libass-0.17.2-1-any.pkg.tar.zst"
+  },
+  "switch-libdrm_nouveau-1.0.1-2-any.pkg.tar.xz": {
+    "sha256": "c587c9c3114ad0b49e8b39c2f2c5238fc5c17bca1be1139996a10fce6c3026d8",
+    "size": 73488,
+    "url": "https://pkg.devkitpro.org/packages/switch-libdrm_nouveau-1.0.1-2-any.pkg.tar.xz"
+  },
+  "switch-libfribidi-1.0.12-1-any.pkg.tar.xz": {
+    "sha256": "d335f5b8d6256d5a3b1fcbe23280892b32a1b6edf2c1a50ecd76bbec55bcf987",
+    "size": 39896,
+    "url": "https://pkg.devkitpro.org/packages/switch-libfribidi-1.0.12-1-any.pkg.tar.xz"
+  },
+  "switch-liblua51-5.1.5-1-any.pkg.tar.zst": {
+    "sha256": "c3e88d341f5181ccf7516a65f8c760672e28ff6d56c057699624c73cec6b18e9",
+    "size": 134881,
+    "url": "https://pkg.devkitpro.org/packages/switch-liblua51-5.1.5-1-any.pkg.tar.zst"
+  },
+  "switch-libmpv-0.36.0-3-any.pkg.tar.zst": {
+    "sha256": "672aa214a6cb811db7c39bdeebe4462e3a2eed47c53eac8b562b7ccd8fc3c859",
+    "size": 1245850,
+    "url": "https://github.com/xfangfang/wiliwili/releases/download/v0.1.0/switch-libmpv-0.36.0-3-any.pkg.tar.zst"
+  },
+  "switch-libplacebo-6.338.2-1-any.pkg.tar.zst": {
+    "sha256": "8d4bd5dea093d4e8d0cc08d277c6f299267184e54799f9df771260d38222f1da",
+    "size": 450509,
+    "url": "https://pkg.devkitpro.org/packages/switch-libplacebo-6.338.2-1-any.pkg.tar.zst"
+  },
+  "switch-libpng-1.6.39-2-any.pkg.tar.zst": {
+    "sha256": "e77201308df2e349f2b9ab3ee58f900824807418f24278b05c21518831998365",
+    "size": 180189,
+    "url": "https://pkg.devkitpro.org/packages/switch-libpng-1.6.39-2-any.pkg.tar.zst"
+  },
+  "switch-libwebp-1.0.2-2-any.pkg.tar.xz": {
+    "sha256": "893cb1ab524d9ab947237ebf2800f5ffddf79d60552fae15c6df7def59d60b20",
+    "size": 420124,
+    "url": "https://pkg.devkitpro.org/packages/switch-libwebp-1.0.2-2-any.pkg.tar.xz"
+  },
+  "switch-mbedtls-2.28.3-3-any.pkg.tar.zst": {
+    "sha256": "77e5b14317913aa18e0328f2dc049ffdc1cf006e60ee75bc45436f1a47dd8ed2",
+    "size": 684083,
+    "url": "https://pkg.devkitpro.org/packages/switch-mbedtls-2.28.3-3-any.pkg.tar.zst"
+  },
+  "switch-mesa-20.1.0-4-any.pkg.tar.xz": {
+    "sha256": "060ed2c7a80c979a63a51545fe3eac87a4c98f4eef6571301e51ea20520be393",
+    "size": 3210392,
+    "url": "https://pkg.devkitpro.org/packages/switch-mesa-20.1.0-4-any.pkg.tar.xz"
+  },
+  "switch-zlib-1.3.1-1-any.pkg.tar.zst": {
+    "sha256": "53cb5dc4006c96cd4195dabc15b46f07a63ad99c91939ce921db33556396442c",
+    "size": 228905,
+    "url": "https://pkg.devkitpro.org/packages/switch-zlib-1.3.1-1-any.pkg.tar.zst"
+  }
+}

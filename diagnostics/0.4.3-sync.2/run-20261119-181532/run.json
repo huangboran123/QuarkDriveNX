@@ -1,0 +1,28 @@
+{
+  "A": {
+    "phase": 3,
+    "ended": true,
+    "invalid": false,
+    "frames": 1000,
+    "drop_start": 45,
+    "drop_end": 120,
+    "libmpv_timeouts": 0,
+    "wall_us": 49811644,
+    "overflow": 0,
+    "stop_reason": 0,
+    "primed": true
+  },
+  "B": {
+    "phase": 3,
+    "ended": true,
+    "invalid": false,
+    "frames": 1000,
+    "drop_start": 0,
+    "drop_end": 3,
+    "libmpv_timeouts": 0,
+    "wall_us": 40000955,
+    "overflow": 0,
+    "stop_reason": 0,
+    "primed": true
+  }
+}

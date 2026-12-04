@@ -1,0 +1,17 @@
+{
+  "switch-libmpv_deko3d-0.36.0-2-any.pkg.tar.zst": {
+    "url": "https://github.com/xfangfang/wiliwili/releases/download/v0.1.0/switch-libmpv_deko3d-0.36.0-2-any.pkg.tar.zst",
+    "sha256": "bcdf176062d0826dd568bbd4d84571e9cb48ba00865dcd9f9b10b55d9847f2be",
+    "recipe": "https://github.com/xfangfang/wiliwili/blob/88e5876bea9502d06f46a8656e3530684d3aaf7d/scripts/switch/mpv_deko3d/PKGBUILD"
+  },
+  "libuam-f8c9eef01ffe06334d530393d636d69e2b52744b-1-any.pkg.tar.zst": {
+    "url": "https://github.com/xfangfang/wiliwili/releases/download/v0.1.0/libuam-f8c9eef01ffe06334d530393d636d69e2b52744b-1-any.pkg.tar.zst",
+    "sha256": "1f1b68db3364b3fd8c44a6f1504f03136fe163a2e1319ae8b947e2a7b74f1204",
+    "source": "https://github.com/averne/libuam/tree/f8c9eef01ffe06334d530393d636d69e2b52744b"
+  },
+  "glm-1.0.1.tar.gz": {
+    "url": "https://codeload.github.com/g-truc/glm/tar.gz/refs/tags/1.0.1",
+    "sha256": "9f3174561fd26904b23f0db5e560971cbf9b3cbda0b280f04d5c379d03bf234c",
+    "source": "https://github.com/g-truc/glm/releases/tag/1.0.1"
+  }
+}
