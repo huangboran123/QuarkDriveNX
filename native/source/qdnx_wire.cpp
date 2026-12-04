@@ -1066,7 +1066,7 @@ std::string explain(Problem problem) {
     case Error::Changed: return "文件内容或长度校验失败，请刷新后重新下载";
     case Error::TooLarge: return "首版仅支持小于 4 GiB 的单个文件";
     case Error::NoSpace: return "SD 卡空间不足，或无法查询可用空间";
-    case Error::Write: return "无法在 SD 卡上完整保存文件";
+    case Error::Write: return nx("无法在 SD 卡上完整保存文件");
     case Error::Startup: return "无法初始化本机组件";
     case Error::SocketStartup: return nx("本机 Socket 服务初始化失败");
     case Error::HttpStartup:

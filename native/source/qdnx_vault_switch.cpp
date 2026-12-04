@@ -2,6 +2,7 @@
 
 #include <cerrno>
 #include <cstdio>
+#include <cstring>
 #include <sys/stat.h>
 
 #include "util.hpp"
@@ -38,14 +39,27 @@ bool removeOwn(const char* path) {
     return std::remove(path) == 0 || errno == ENOENT;
 }
 
+bool copyFsPath(char (&dst)[FS_MAX_PATH], const char* sdmcPath) {
+    std::memset(dst, 0, sizeof(dst));
+    if (!sdmcPath || std::strncmp(sdmcPath, "sdmc:", 5) != 0) return false;
+    const char* rel = sdmcPath + 5;
+    const std::size_t len = std::strlen(rel);
+    if (!len || len >= FS_MAX_PATH) return false;
+    std::memcpy(dst, rel, len);
+    return true;
+}
+
 bool moveOwn(FsFileSystem* fs, const char* from, const char* to) {
-    return R_SUCCEEDED(fsFsRenameFile(fs, from + 5, to + 5)); // Strip just "sdmc:".
+    char src[FS_MAX_PATH]{}, dst[FS_MAX_PATH]{};
+    return fs && copyFsPath(src, from) && copyFsPath(dst, to) &&
+           R_SUCCEEDED(fsFsRenameFile(fs, src, dst));
 }
 
 bool writeTemporary(FsFileSystem* fs, const char* path, const void* data, std::size_t size) {
-    if (!fs || R_FAILED(fsFsCreateFile(fs, path + 5, size, 0))) return false;
+    char p[FS_MAX_PATH]{};
+    if (!fs || !copyFsPath(p, path) || R_FAILED(fsFsCreateFile(fs, p, size, 0))) return false;
     FsFile temp{};
-    if (R_FAILED(fsFsOpenFile(fs, path + 5, FsOpenMode_Write, &temp))) return false;
+    if (R_FAILED(fsFsOpenFile(fs, p, FsOpenMode_Write, &temp))) return false;
     const bool saved = R_SUCCEEDED(fsFileWrite(&temp, 0, data, size, FsWriteOption_Flush));
     fsFileClose(&temp);
     return saved;

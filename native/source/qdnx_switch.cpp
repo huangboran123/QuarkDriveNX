@@ -173,6 +173,58 @@ bool ensureDir(const char* path) {
     return stat(path, &st) == 0 && S_ISDIR(st.st_mode);
 }
 
+// libnx fsFs*() IPC wrappers send raw pointers with fixed size FS_MAX_PATH (0x301),
+// and Horizon OS FS validates both mapping bounds and trailing NUL at buf[0x300].
+struct FsPath {
+    char buf[FS_MAX_PATH]{};
+    bool set(std::string_view path) {
+        if (path.empty() || path.size() >= FS_MAX_PATH) return false;
+        std::memcpy(buf, path.data(), path.size());
+        buf[path.size()] = '\0';
+        return true;
+    }
+};
+
+Result writeFileSafe(FsFile* file, std::uint64_t offset, const char* data, std::size_t size) {
+    constexpr std::size_t MaxChunk = 512 * 1024;
+    std::size_t done = 0;
+    while (done < size) {
+        const std::size_t step = std::min(size - done, MaxChunk);
+        Result rc = fsFileWrite(file, static_cast<s64>(offset + done), data + done, step, FsWriteOption_None);
+        if (R_FAILED(rc) && R_VALUE(rc) == 0xD401u) {
+            // Kernel InvalidCurrentMemory on raw IPC buffer: bounce through aligned stack memory (like libnx fsdev_write_safe).
+            alignas(16) char bounce[4096];
+            std::size_t sub = 0;
+            while (sub < step) {
+                const std::size_t piece = std::min(step - sub, sizeof(bounce));
+                std::memcpy(bounce, data + done + sub, piece);
+                rc = fsFileWrite(file, static_cast<s64>(offset + done + sub), bounce, piece, FsWriteOption_None);
+                if (R_FAILED(rc)) return rc;
+                sub += piece;
+            }
+        } else if (R_FAILED(rc)) {
+            return rc;
+        }
+        done += step;
+    }
+    return 0;
+}
+
+std::string asciiFallbackName(std::string_view clean) {
+    std::string ext;
+    const auto dot = clean.rfind('.');
+    if (dot != std::string_view::npos && dot > 0 && clean.size() - dot <= 12) {
+        const std::string_view tail = clean.substr(dot);
+        const bool ok = std::all_of(tail.begin() + 1, tail.end(), [](unsigned char c) {
+            return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+        });
+        if (ok) ext.assign(tail);
+    }
+    auto id = nonce();
+    if (id.size() > 8) id.resize(8);
+    return "download_" + id + ext;
+}
+
 }
 
 std::string nonce() {
@@ -819,7 +871,10 @@ SdOutput::SdOutput(std::string_view name) : clean_(cloud::safeFileName(name)) {}
 SdOutput::~SdOutput() {
     stopWriter(true);
     if (opened_) fsFileClose(&file_);
-    if (!temp_.empty()) fsFsDeleteFile(fs_, temp_.c_str());
+    if (!temp_.empty() && fs_) {
+        FsPath p;
+        if (p.set(temp_)) fsFsDeleteFile(fs_, p.buf);
+    }
 }
 
 void SdOutput::stopWriter(bool abort) {
@@ -849,13 +904,12 @@ void SdOutput::writerLoop() {
             job = std::move(queue_.front());
             queue_.pop_front();
         }
-        const bool ok = job.data.empty() ||
-            R_SUCCEEDED(fsFileWrite(&file_, static_cast<s64>(job.offset), job.data.data(),
-                                    job.data.size(), FsWriteOption_None));
+        const Result rc = job.data.empty() ? 0 : writeFileSafe(&file_, job.offset, job.data.data(), job.data.size());
+        const bool ok = R_SUCCEEDED(rc);
         {
             std::lock_guard<std::mutex> lock(mutex_);
             queuedBytes_ -= job.data.size();
-            if (!ok && !writeError_) writeError_ = {Error::Write};
+            if (!ok && !writeError_) writeError_ = {Error::Write, 0, rc};
         }
         cv_.notify_all();
         if (!ok) return;
@@ -884,15 +938,26 @@ Problem SdOutput::open(std::uint64_t size) {
     if (!ensureDir("sdmc:/switch") || !ensureDir(cloud::Directory) || !ensureDir(cloud::DownloadDirectory))
         return {Error::Write};
     fs_ = fsdevGetDeviceFileSystem("sdmc");
+    FsPath dirPath;
+    if (!fs_ || !dirPath.set(DownloadPath)) return {Error::NoSpace};
     s64 free = 0;
-    if (!fs_ || R_FAILED(fsFsGetFreeSpace(fs_, DownloadPath, &free)) ||
+    if (R_FAILED(fsFsGetFreeSpace(fs_, dirPath.buf, &free)) ||
         free < 0 || static_cast<std::uint64_t>(free) < size + 1024 * 1024) return {Error::NoSpace};
-    auto path = std::string(DownloadPath) + "/.qdnx-" + nonce() + ".part";
+    auto path = std::string(DownloadPath) + "/qdnx-" + nonce() + ".part";
+    FsPath tempPath;
+    if (!tempPath.set(path)) return {Error::Write};
     // Preallocate full file size so random-offset parallel writes avoid FAT cluster thrashing.
-    if (R_FAILED(fsFsCreateFile(fs_, path.c_str(), static_cast<s64>(size), 0))) return {Error::Write};
+    bool preallocated = R_SUCCEEDED(fsFsCreateFile(fs_, tempPath.buf, static_cast<s64>(size), 0));
+    if (!preallocated) {
+        Result rc = fsFsCreateFile(fs_, tempPath.buf, 0, 0);
+        if (R_FAILED(rc)) return {Error::Write, 0, rc};
+    }
     temp_ = std::move(path);
-    if (R_FAILED(fsFsOpenFile(fs_, temp_.c_str(), FsOpenMode_Write | FsOpenMode_Append, &file_)))
-        return {Error::Write};
+    Result openRc = fsFsOpenFile(fs_, tempPath.buf, FsOpenMode_Write | FsOpenMode_Append, &file_);
+    if (R_FAILED(openRc)) return {Error::Write, 0, openRc};
+    if (!preallocated && size > 0) {
+        (void)fsFileSetSize(&file_, static_cast<s64>(size));
+    }
     opened_ = true;
     expected_ = size;
     seqOffset_ = 0;
@@ -954,24 +1019,42 @@ ResultOf<std::string> SdOutput::finish() {
         }
     }
     stopWriter(false);
-    if (writeError_ || expected_ != written_ || R_FAILED(fsFileFlush(&file_))) return {{}, {Error::Write}};
+    if (writeError_) return {{}, writeError_};
+    if (expected_ != written_) return {{}, {Error::Write}};
+    if (const Result rc = fsFileFlush(&file_); R_FAILED(rc)) return {{}, {Error::Write, 0, rc}};
     s64 actual = 0;
-    if (R_FAILED(fsFileGetSize(&file_, &actual)) || actual < 0 ||
-        static_cast<std::uint64_t>(actual) != expected_) return {{}, {Error::Write}};
+    if (const Result rc = fsFileGetSize(&file_, &actual);
+        R_FAILED(rc) || actual < 0 || static_cast<std::uint64_t>(actual) != expected_) {
+        return {{}, {Error::Write, 0, R_FAILED(rc) ? rc : 0}};
+    }
     fsFileClose(&file_);
     opened_ = false;
-    for (unsigned suffix = 0; suffix < 1000; ++suffix) {
-        auto name = cloud::sizedName(clean_, suffix);
-        auto dest = std::string(DownloadPath) + "/" + name;
-        FsDirEntryType type;
-        if (R_SUCCEEDED(fsFsGetEntryType(fs_, dest.c_str(), &type))) continue;
-        if (R_SUCCEEDED(fsFsRenameFile(fs_, temp_.c_str(), dest.c_str()))) {
-            temp_.clear();
-            return {std::move(name), {}};
+    FsPath tempPath;
+    if (!tempPath.set(temp_)) return {{}, {Error::Write}};
+    Result lastRenameRc = 0;
+    auto tryRename = [&](std::string_view baseName, unsigned limit, std::string& savedName) -> bool {
+        for (unsigned suffix = 0; suffix < limit; ++suffix) {
+            auto name = cloud::sizedName(baseName, suffix);
+            FsPath destPath;
+            if (!destPath.set(std::string(DownloadPath) + "/" + name)) return false;
+            FsDirEntryType type;
+            if (R_SUCCEEDED(fsFsGetEntryType(fs_, destPath.buf, &type))) continue;
+            const Result rc = fsFsRenameFile(fs_, tempPath.buf, destPath.buf);
+            if (R_SUCCEEDED(rc)) {
+                savedName = std::move(name);
+                return true;
+            }
+            lastRenameRc = rc;
+            if (R_FAILED(fsFsGetEntryType(fs_, destPath.buf, &type))) return false;
         }
-        if (R_FAILED(fsFsGetEntryType(fs_, dest.c_str(), &type))) break;
+        return false;
+    };
+    std::string finalName;
+    if (tryRename(clean_, 1000, finalName) || tryRename(asciiFallbackName(clean_), 100, finalName)) {
+        temp_.clear();
+        return {std::move(finalName), {}};
     }
-    return {{}, {Error::Write}};
+    return {{}, {Error::Write, 0, lastRenameRc}};
 }
 
 }

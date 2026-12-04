@@ -198,6 +198,7 @@ std::string safeFileName(std::string_view raw) {
     }
     clean.resize(cut);
     trimName(clean);
+    if (clean.empty()) clean = "网盘文件";
     return clean + suffix;
 }
 
