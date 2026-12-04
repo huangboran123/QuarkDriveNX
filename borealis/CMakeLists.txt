@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(QuarkDriveNX LANGUAGES C CXX)
 
-set(QDNX_VERSION "0.5.0")
+set(QDNX_VERSION "0.5.1")
 set(QDNX_BOREALIS_DIR "" CACHE PATH "Pinned xfangfang/borealis checkout")
 set(MEDIA_PORTLIBS "$ENV{DEVKITPRO}/portlibs/switch" CACHE PATH "Locked QDNX media libraries")
 set(GLFW_PORTLIBS "$ENV{DEVKITPRO}/portlibs/switch" CACHE PATH "Switch glfw3 library")

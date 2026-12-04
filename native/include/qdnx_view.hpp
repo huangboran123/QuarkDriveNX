@@ -22,7 +22,7 @@ inline constexpr int Width = 1280, Height = 720;
 inline constexpr int Visible = 7;
 inline constexpr int RecentVideoVisible = 4;
 inline constexpr int RecentOpenVisible = 4;
-inline constexpr char Version[] = "0.5.0";
+inline constexpr char Version[] = "0.5.1";
 
 struct QrImage {
     static constexpr int Max = 20;
