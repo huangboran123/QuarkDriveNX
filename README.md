@@ -1,5 +1,9 @@
 # 云栈 · QuarkDriveNX
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Nintendo%20Switch-E60012.svg)](https://github.com/huangboran123/QuarkDriveNX/releases)
+[![Release](https://img.shields.io/github/v/release/huangboran123/QuarkDriveNX)](https://github.com/huangboran123/QuarkDriveNX/releases/latest)
+
 面向 Nintendo Switch（Atmosphère / hbmenu）的非官方纯原生夸克网盘客户端（**0.5.0 统一单版本**）。运行时由 Switch **直接通过 HTTPS 连接夸克官方服务端**，无需电脑、NAS、夸克 CLI、Cookie 配置文件或任何中转代理，集网盘浏览、高速直连下载、在线原画/转码播放以及图片/文本/PDF/Office 纯内存预览于一体。
 
 ---
@@ -305,9 +309,9 @@ sdmc:/
 
 ---
 
-## 许可证、分发合规与安全提示
+## 开源协议、分发合规与安全提示
 
-- **开源分发合规**：0.5.0 构建的 `QuarkDriveNX.nro` 静态链接了 **GPL-3.0**（wiliwili 移植代码）、**GPL-2.0+ / LGPL-2.1+**（Switch `libmpv` / `FFmpeg`）、**AGPL-3.0**（`MuPDF 1.28.6`）以及 Apache-2.0 / MIT / BSD / zlib / ISC 组件。所有许可证原件存于 [licenses/](licenses/) 并随发布包打包；任何对外再分发均须保留对应许可证声明并提供 `dist/QuarkDriveNX-Source.zip` 及完整构建记录。
+- **开源协议与分发合规**：本项目源码基于 **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)** 开源。0.5.0 构建的 `QuarkDriveNX.nro` 二进制发行版静态链接了 **GPL-3.0**（wiliwili 移植代码）、**GPL-2.0+ / LGPL-2.1+**（Switch `libmpv` / `FFmpeg`）、**AGPL-3.0**（`MuPDF 1.28.6`）以及 Apache-2.0 / MIT / BSD / zlib / ISC 组件，合并后的二进制分发同时遵守 AGPL-3.0 与 GPL-3.0 §13 的对应源码分发义务。所有第三方许可证原件存于 [licenses/](licenses/)；任何对外再分发均须保留对应许可证声明并提供随 Release 发布的 `QuarkDriveNX-Source.zip` 及完整构建记录。
 - **排障与安全**：遇到 HTTPS 证书错误时请先核对 Switch 系统日期与时间，切勿关闭证书校验；反馈问题时只需提供 Switch 系统版本、Atmosphère 版本、hbmenu 进入方式与界面错误编号，**切勿分享登录二维码、Cookie 或任何签名下载地址**。
 - **非官方声明**：本项目为第三方学习与个人自用客户端，并非夸克官方发布的 Switch SDK，服务端接口随时可能调整，请遵守夸克网盘服务条款与相关法律法规。
 
