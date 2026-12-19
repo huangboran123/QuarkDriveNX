@@ -873,7 +873,10 @@ SdOutput::~SdOutput() {
     if (opened_) fsFileClose(&file_);
     if (!temp_.empty() && fs_) {
         FsPath p;
-        if (p.set(temp_)) fsFsDeleteFile(fs_, p.buf);
+        if (p.set(temp_) && R_SUCCEEDED(fsFsDeleteFile(fs_, p.buf))) {
+            // Persist the removal so an aborted download leaves no half-written .part behind.
+            (void)fsFsCommit(fs_);
+        }
     }
 }
 
@@ -1029,6 +1032,10 @@ ResultOf<std::string> SdOutput::finish() {
     }
     fsFileClose(&file_);
     opened_ = false;
+    // SD card directory metadata lives in a write-back cache. libnx requires a commit after
+    // file writes/closes; without it fsFsRenameFile can succeed while the entry never reaches
+    // the medium, leaving the "saved" file missing from other browsers or after a reboot.
+    if (const Result rc = fsFsCommit(fs_); R_FAILED(rc)) return {{}, {Error::Write, 0, rc}};
     FsPath tempPath;
     if (!tempPath.set(temp_)) return {{}, {Error::Write}};
     Result lastRenameRc = 0;
@@ -1041,6 +1048,11 @@ ResultOf<std::string> SdOutput::finish() {
             if (R_SUCCEEDED(fsFsGetEntryType(fs_, destPath.buf, &type))) continue;
             const Result rc = fsFsRenameFile(fs_, tempPath.buf, destPath.buf);
             if (R_SUCCEEDED(rc)) {
+                // Commit the rename and confirm the final entry is visible before reporting success.
+                const Result commitRc = fsFsCommit(fs_);
+                if (R_FAILED(commitRc)) { lastRenameRc = commitRc; return false; }
+                FsDirEntryType savedType{};
+                if (R_FAILED(fsFsGetEntryType(fs_, destPath.buf, &savedType))) return false;
                 savedName = std::move(name);
                 return true;
             }
