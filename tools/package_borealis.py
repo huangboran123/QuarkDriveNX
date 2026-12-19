@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from package import NAME, ROOT, verify
 
-VERSION = "0.5.0"
+VERSION = "0.5.2"
 REVISION = "5f08b286f3df737f3321d2247a6fe633fcead03c"
 GLFW_HASH = "bbd2c42c660b725e9755eb417e40b373f0d4c03138c9b2e210d02cd308bd99cd"
 PDF_HASH = "dc85000640a45d90ca9b77b061f6ca67cce0c4d4fbecf8819647baf573eef101"
